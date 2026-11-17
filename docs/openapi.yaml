@@ -1,0 +1,89 @@
+openapi: 3.0.3
+info:
+  title: TeamPulse API Specification
+  description: Microservices API specification for TeamPulse Corporate Wellness & Team Engagement Platform (including Recommendation Service).
+  version: 1.0.0
+servers:
+  - url: http://localhost:4001
+    description: Identity Service
+  - url: http://localhost:4002
+    description: Habit Service
+  - url: http://localhost:4003
+    description: Challenge Service
+  - url: http://localhost:4004
+    description: Event Tracking Service
+  - url: http://localhost:4005
+    description: Insight Service
+  - url: http://localhost:4006
+    description: Notification Service
+  - url: http://localhost:4007
+    description: Recommendation Service
+
+paths:
+  /api/auth/login:
+    post:
+      summary: Employee Login & JWT Generation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  example: employee@teampulse.com
+      responses:
+        '200':
+          description: Successful authentication with JWT token
+
+  /api/habits:
+    get:
+      summary: Get user personal and shared habits
+      parameters:
+        - name: userId
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of habits
+    post:
+      summary: Create a new habit
+      responses:
+        '201':
+          description: Habit created successfully
+
+  /api/challenges:
+    get:
+      summary: Get active wellness challenges
+      responses:
+        '200':
+          description: List of challenges
+
+  /api/events/activity:
+    post:
+      summary: Record activity completion event and trigger EventBridge
+      responses:
+        '201':
+          description: Activity recorded successfully
+
+  /api/insights/manager:
+    get:
+      summary: Get aggregated department analytics (Manager view - strict privacy)
+      responses:
+        '200':
+          description: Aggregated analytics metrics
+
+  /api/recommendations/{userId}:
+    get:
+      summary: Get personalized wellness timing recommendations
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of personalized timing recommendations

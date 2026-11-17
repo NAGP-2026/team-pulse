@@ -1,0 +1,9 @@
+{
+  "name": "teampulse-root-tests",
+  "version": "1.0.0",
+  "description": "End-to-End Test Verification for TeamPulse Microservices",
+  "scripts": {
+    "test": "node tests/verify_flow.js"
+  },
+  "dependencies": {}
+}

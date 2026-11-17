@@ -1,0 +1,13 @@
+{
+  "name": "challenge-service",
+  "version": "1.0.0",
+  "description": "Challenge Service for Team Competitions and Leaderboards",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "cors": "^2.8.5"
+  }
+}

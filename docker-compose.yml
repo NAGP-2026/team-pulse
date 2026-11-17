@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  identity-service:
+    build: ./services/identity-service
+    ports:
+      - "4001:4001"
+    environment:
+      - PORT=4001
+    restart: always
+
+  habit-service:
+    build: ./services/habit-service
+    ports:
+      - "4002:4002"
+    environment:
+      - PORT=4002
+    restart: always
+
+  challenge-service:
+    build: ./services/challenge-service
+    ports:
+      - "4003:4003"
+    environment:
+      - PORT=4003
+    restart: always
+
+  event-tracking-service:
+    build: ./services/event-tracking-service
+    ports:
+      - "4004:4004"
+    environment:
+      - PORT=4004
+    restart: always
+
+  insight-service:
+    build: ./services/insight-service
+    ports:
+      - "4005:4005"
+    environment:
+      - PORT=4005
+    restart: always
+
+  notification-service:
+    build: ./services/notification-service
+    ports:
+      - "4006:4006"
+    environment:
+      - PORT=4006
+    restart: always
+
+  recommendation-service:
+    build: ./services/recommendation-service
+    ports:
+      - "4007:4007"
+    environment:
+      - PORT=4007
+    restart: always

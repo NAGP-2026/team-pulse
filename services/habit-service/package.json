@@ -1,0 +1,13 @@
+{
+  "name": "habit-service",
+  "version": "1.0.0",
+  "description": "Habit Service for Team-shared and Private Wellness Goals",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "cors": "^2.8.5"
+  }
+}
