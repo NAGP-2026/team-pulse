@@ -7,7 +7,8 @@ This document serves as the formal **Cloud Deployment Documentation (Deliverable
 ## 1. Amazon S3 Frontend Hosting
 - **Console Path**: S3 -> Buckets -> `teampulse-wellness-frontend-2026`
 - **Configuration**: Static website hosting enabled, public read bucket policy applied for global distribution.
-- **[Insert Screenshot of S3 Bucket Properties & Static Website Hosting Here]**
+- <img width="874" height="526" alt="image" src="https://github.com/user-attachments/assets/81f94780-1959-49d9-aa8f-f5c547af1091" />
+
 
 ---
 
