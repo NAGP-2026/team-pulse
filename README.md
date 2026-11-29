@@ -8,6 +8,12 @@ TeamPulse is an enterprise-grade internal wellness and team engagement platform 
 
 ---
 
+## 🔗 Quick Links & Submissions
+- **GitHub Repository**: [https://github.com/NAGP-2026/team-pulse](https://github.com/NAGP-2026/team-pulse)
+- **Demo Video Recording (Google Drive)**: [Insert your Google Drive link here]
+
+---
+
 ## 1. Microservices Architecture (Session 1)
 The backend consists of seven specialized microservices communicating via REST APIs and an event-driven bus (AWS EventBridge):
 
@@ -55,5 +61,6 @@ cd frontend && npm install && npm run dev
 - **User Walkthrough**: [WALKTHROUGH.md](WALKTHROUGH.md)
 - **Cloud Deployment**: [CLOUD_DEPLOYMENT.md](CLOUD_DEPLOYMENT.md)
 - **Demo Script**: [DEMO_SCRIPT.js](DEMO_SCRIPT.js)
+
 
 
