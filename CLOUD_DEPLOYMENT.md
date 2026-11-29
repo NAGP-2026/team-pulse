@@ -4,40 +4,8 @@ This document provides step-by-step instructions for deploying TeamPulse to AWS 
 
 ---
 
-## 1. Network Architecture Diagram (ASCII Representation)
-
-```text
-[ Global Users / SvelteKit Frontend ]
-               │
-       (Amazon CloudFront / S3)
-               │
-      [ Application Load Balancer (ALB) ] (Public Subnets: 10.0.1.0/24)
-               │
-        (HTTPS / TLS 1.3)
-               │
-   ┌───────────┴───────────────────────────────┐
-   │         AWS VPC (10.0.0.0/16)             │
-   │                                           │
-   │  Private Application Subnets (10.0.10.0)  │
-   │  ┌─────────────────────────────────────┐  │
-   │  │ Amazon ECS Fargate Cluster          │  │
-   │  │ • Identity Service (Port 4001)      │  │
-   │  │ • Habit Service (Port 4002)         │  │
-   │  │ • Challenge Service (Port 4003)     │  │
-   │  │ • Event Tracking Service (Port 4004)│  │
-   │  │ • Insight Service (Port 4005)       │  │
-   │  │ • Notification Service (Port 4006)  │  │
-   │  │ • Recommendation Service (Port 4007)│  │
-   │  └─────────────────────────────────────┘  │
-   │                                           │
-   │  Private Data Subnets (10.0.20.0)         │
-   │  ┌───────────────────┐ ┌───────────────┐  │
-   │  │ Amazon RDS        │ │ Amazon        │  │
-   │  │ PostgreSQL        │ │ DynamoDB      │  │
-   │  │ (Transactional)   │ │ (Analytics)   │  │
-   │  └───────────────────┘ └───────────────┘  │
-   └───────────────────────────────────────────┘
-```
+## 1. Network Architecture Diagram
+![TeamPulse Architecture Diagram](./architecture_diagram.png)
 
 ---
 
