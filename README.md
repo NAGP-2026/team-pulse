@@ -10,7 +10,7 @@ TeamPulse is an enterprise-grade internal wellness and team engagement platform 
 
 ## 🔗 Quick Links & Submissions
 - **GitHub Repository**: [https://github.com/NAGP-2026/team-pulse](https://github.com/NAGP-2026/team-pulse)
-- **Demo Video Recording (Google Drive)**: [Insert your Google Drive link here]
+- **Demo Video Recording (Google Drive)**: https://drive.google.com/file/d/1_-ylvL43Ac6W4oP-WCPx2ZOX243z1efj/view?usp=sharing
 
 ---
 
