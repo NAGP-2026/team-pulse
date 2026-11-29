@@ -27,7 +27,7 @@ This document serves as the formal **Cloud Deployment Documentation (Deliverable
 ## 3. Application Load Balancer (ALB)
 - **Console Path**: EC2 -> Load Balancers -> `teampulse-alb`
 - **Configuration**: Internet-facing ALB in public subnets routing traffic securely to backend services in private app subnets.
-- 
+- <img width="1484" height="793" alt="image" src="https://github.com/user-attachments/assets/f5cf0e73-f088-421a-a602-9b2a451aa94e" />
 
 
 ---
