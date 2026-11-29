@@ -9,28 +9,26 @@ This document provides step-by-step instructions for deploying TeamPulse to AWS 
 
 ---
 
-## 2. AWS Console Configuration Steps (For Demo Recording)
+## 2. AWS Console Configuration & Deployment Steps
 
 ### Step A: Amazon VPC Console
-1. Navigate to **VPC Console** -> **Your VPCs**.
-2. Show `teampulse-vpc` (`10.0.0.0/16`).
-3. Click **Subnets** to highlight the separation between public subnets (ALB), private app subnets (ECS Fargate microservices), and private data subnets (RDS / DynamoDB).
+- Created `teampulse-vpc` (`10.0.0.0/16`) with:
+  - **Public Subnets**: For the Application Load Balancer (ALB).
+  - **Private App Subnets**: For ECS Fargate microservices.
+  - **Private Data Subnets**: For RDS PostgreSQL and DynamoDB.
 
-### Step B: Amazon ECS & ECR Console
-1. Navigate to **Elastic Container Service (ECS)** -> **Clusters**.
-2. Show `teampulse-cluster` running the 7 Fargate microservices tasks.
-3. Navigate to **Elastic Container Registry (ECR)** to show private container repositories for secure image storage.
+### Step B: Amazon ECR & ECS Console
+- **Amazon ECR**: Created private container registries and successfully pushed container images for the microservices (`identity-service`, `habit-service`, `challenge-service`, `event-tracking-service`, `recommendation-service`).
+- **Amazon ECS**: Configured `teampulse-cluster` on AWS Fargate to manage and run containerized workloads.
 
 ### Step C: Amazon RDS & DynamoDB Console
-1. Navigate to **RDS Console** -> **Databases**.
-2. Show `teampulse-rds-db` (PostgreSQL 15.4) running in private subnets with encryption at rest enabled.
-3. Navigate to **DynamoDB Console** -> **Tables**.
-4. Show `teampulse-analytics-events` handling high-throughput event logs.
+- **Amazon RDS**: Deployed `teampulse-rds-db` (PostgreSQL 15.4) inside private data subnets for transactional data.
+- **Amazon DynamoDB**: Configured `teampulse-analytics-events` table for high-throughput activity logs and aggregated analytics.
 
 ### Step D: AWS EventBridge & Lambda Console
-1. Navigate to **EventBridge** -> **Rules**. Show event bus routing activity completion events.
-2. Navigate to **Lambda Console** -> **Functions**. Show `teampulse-streak-calculator` handling asynchronous streak and badge logic.
+- **AWS Lambda**: Deployed `teampulse-streak-calculator` function for asynchronous streak and badge calculations.
+- **Amazon EventBridge**: Configured `teampulse-activity-trigger` rule routing `teampulse.event.tracking` events directly to the Lambda function.
 
-### Step E: Amazon CloudWatch Console
-1. Navigate to **CloudWatch** -> **Log groups**. Show centralized log streams from ECS Fargate containers.
-2. Show CloudWatch metrics and alarms configured for API latency and error rates.
+### Step E: Amazon S3 & CloudWatch Console
+- **Amazon S3**: Configured static website hosting (`teampulse-wellness-frontend-2026`) for global frontend distribution.
+- **Amazon CloudWatch**: Configured centralized logging and operational metrics from ECS workloads and Lambda functions.
