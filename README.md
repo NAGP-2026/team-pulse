@@ -9,7 +9,7 @@ TeamPulse is an enterprise-grade internal wellness and team engagement platform 
 ---
 
 ## 1. Microservices Architecture (Session 1)
-The backend consists of seven specialized microservices communicating via REST APIs and an event-driven bus (AWS EventBridge simulation):
+The backend consists of seven specialized microservices communicating via REST APIs and an event-driven bus (AWS EventBridge):
 
 1. **Identity Service** (Port 4001): Authentication (JWT) and role-based access control.
 2. **Habit Service** (Port 4002): Team-shared and private wellness goals.
@@ -28,7 +28,17 @@ Built with **SvelteKit** and **Svelte 5 Runes** for reactive state management.
 
 ---
 
-## 3. Local Setup Guide (Deliverable 3)
+## 3. Cloud Deployment & AWS Architecture (Session 3)
+- **Amazon S3**: Frontend static website hosting and global distribution.
+- **Amazon VPC**: Custom VPC with public subnets (ALB), private app subnets (ECS Fargate microservices), and private data subnets (RDS & DynamoDB).
+- **Amazon ECS & ECR**: ECS Cluster (`teampulse-cluster`) and Private ECR Repositories for containerized microservices.
+- **Amazon RDS & DynamoDB**: RDS PostgreSQL for transactional data and DynamoDB for high-throughput analytics.
+- **AWS EventBridge & Lambda**: Event-driven automation for asynchronous streak calculations (`teampulse-streak-calculator`).
+- **Amazon CloudWatch**: Centralized logging and operational metrics.
+
+---
+
+## 4. Local Setup Guide (Deliverable 3)
 To run the full stack locally:
 ```bash
 docker-compose up --build
@@ -40,9 +50,10 @@ cd frontend && npm install && npm run dev
 
 ---
 
-## 4. Deliverables
+## 5. Deliverables
 - **API Documentation**: [docs/openapi.yaml](docs/openapi.yaml)
 - **User Walkthrough**: [WALKTHROUGH.md](WALKTHROUGH.md)
 - **Cloud Deployment**: [CLOUD_DEPLOYMENT.md](CLOUD_DEPLOYMENT.md)
 - **Demo Script**: [DEMO_SCRIPT.js](DEMO_SCRIPT.js)
+
 
